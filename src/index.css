@@ -1,0 +1,150 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 4%;
+    --foreground: 0 0% 98%;
+
+    --card: 0 0% 12%;
+    --card-foreground: 0 0% 98%;
+
+    --popover: 0 0% 8%;
+    --popover-foreground: 0 0% 98%;
+
+    --primary: 0 100% 58%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 0 0% 12%;
+    --secondary-foreground: 0 0% 98%;
+
+    --muted: 0 0% 12%;
+    --muted-foreground: 0 0% 55%;
+
+    --accent: 0 100% 58%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 0 0% 16%;
+    --input: 0 0% 16%;
+    --ring: 0 100% 58%;
+
+    --radius: 0.75rem;
+
+    --boxed-black: 0 0% 4%;
+    --boxed-red: 0 100% 58%;
+    --boxed-grey: 0 0% 12%;
+    --boxed-white: 0 0% 98%;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  /* Light mode — bone / ivory tones */
+  .light {
+    --background: 40 30% 95%;
+    --foreground: 30 10% 12%;
+
+    --card: 40 25% 97%;
+    --card-foreground: 30 10% 12%;
+
+    --popover: 40 25% 97%;
+    --popover-foreground: 30 10% 12%;
+
+    --primary: 0 100% 50%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 40 15% 90%;
+    --secondary-foreground: 30 10% 15%;
+
+    --muted: 40 15% 90%;
+    --muted-foreground: 30 5% 40%;
+
+    --accent: 0 100% 50%;
+    --accent-foreground: 0 0% 100%;
+
+    --border: 35 12% 85%;
+    --input: 35 12% 85%;
+    --ring: 0 100% 50%;
+
+    --boxed-black: 40 30% 95%;
+    --boxed-red: 0 100% 50%;
+    --boxed-grey: 40 15% 90%;
+    --boxed-white: 30 10% 12%;
+  }
+}
+
+@layer components {
+  .glass-panel {
+    @apply bg-white/[0.04] backdrop-blur-2xl border border-white/[0.08] rounded-2xl;
+  }
+
+  .light .glass-panel {
+    @apply bg-black/[0.03] border-black/[0.06];
+  }
+
+  .glass-panel-hover {
+    @apply glass-panel transition-all duration-500 hover:bg-white/[0.08] hover:border-white/[0.15] hover:shadow-[0_0_30px_rgba(255,43,43,0.06)];
+  }
+
+  .light .glass-panel-hover {
+    @apply hover:bg-black/[0.04] hover:border-black/[0.10];
+  }
+
+  .glow-red {
+    box-shadow: 0 0 40px hsla(var(--boxed-red) / 0.15), 0 0 80px hsla(var(--boxed-red) / 0.05);
+  }
+
+  .text-gradient-red {
+    background: linear-gradient(135deg, hsl(var(--boxed-red)), hsl(20 100% 55%));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .section-heading {
+    @apply font-heading text-5xl md:text-7xl lg:text-8xl font-bold tracking-tight leading-none;
+  }
+
+  .section-sub {
+    @apply text-lg md:text-xl text-muted-foreground max-w-2xl;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Inter', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Smooth theme transition */
+*,
+*::before,
+*::after {
+  transition: background-color 0.5s ease, color 0.4s ease, border-color 0.5s ease, box-shadow 0.5s ease;
+}
