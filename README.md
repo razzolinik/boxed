@@ -13,7 +13,7 @@
 
 ```bash
 # Clone the repo
-git clone https://github.com/your-username/boxed.git
+git clone https://github.com/razzolinik/boxed.git
 cd boxed
 
 # Install dependencies
@@ -60,7 +60,7 @@ npm run build
 
 ## 🔭 Roadmap
 
-- [ ] Live telemetry integration via F1 API
+- [ ] Live telemetry integration via F1 API coming soon.
 
 ## 📄 License
 
